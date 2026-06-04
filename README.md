@@ -1,179 +1,413 @@
 
-##  Table of Contents
-- [Overview](#overview)
-- [Tech Stack](#tech-stack)
-- [Features by Phase](#features-by-phase)
-- [Installation](#installation)
-- [Environment Setup](#environment-setup)
-- [Database Setup](#database-setup)
-- [Running the App](#running-the-app)
-- [API Documentation](#api-documentation)
-- [Project Structure](#project-structure)
-- [Common Errors](#common-errors)
+# ForecastNova — Enterprise AI Demand Forecasting Platform
+
+<div align="center">
+
+### Advanced Full-Stack AI-Powered Demand Forecasting System
+
+Built with FastAPI, React, Machine Learning, and MySQL
+
+![Python](https://img.shields.io/badge/Python-3.12-blue?style=for-the-badge\&logo=python)
+![FastAPI](https://img.shields.io/badge/FastAPI-0.115-green?style=for-the-badge\&logo=fastapi)
+![React](https://img.shields.io/badge/React-18-blue?style=for-the-badge\&logo=react)
+![MySQL](https://img.shields.io/badge/MySQL-8.0-orange?style=for-the-badge\&logo=mysql)
+![TailwindCSS](https://img.shields.io/badge/TailwindCSS-Styled-38B2AC?style=for-the-badge\&logo=tailwind-css)
+
+</div>
+
+# Overview
+
+ForecastNova is an enterprise-grade AI demand forecasting platform designed to help businesses analyze sales trends, automate forecasting pipelines, monitor anomalies, and optimize inventory management using machine learning.
+
+The platform provides:
+
+* AI-powered demand forecasting
+* Real-time analytics dashboards
+* Automated scheduling and monitoring
+* Intelligent anomaly detection
+* Inventory optimization recommendations
+* Enterprise API and webhook integrations
+* Alert and notification systems
+* Multi-model forecasting comparison
 
 ---
 
-## Overview
+# System Architecture
 
-ForecastNova is a full-stack AI demand forecasting platform that allows businesses to:
-- Upload sales datasets and run ML-based demand forecasts
-- Compare multiple models and pick the most accurate
-- Detect anomalies in sales patterns
-- Automate forecasting with scheduled jobs
-- Get AI-driven inventory optimization recommendations
-- Integrate with external systems via webhooks and APIs
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-|---|---|
-| Backend | FastAPI (Python 3.12) |
-| Database | MySQL 8.0 + SQLAlchemy ORM |
-| Auth | JWT (python-jose) + bcrypt |
-| ML Models | Scikit-learn, Prophet (optional) |
-| Frontend | React 18 + Vite |
-| Styling | Tailwind CSS (dark mode) |
-| Charts | Recharts |
-| HTTP Client | Axios |
-
----
-
-## Features by Phase
-
-### Phase 4 — Intelligent Automation
-- Automated forecast scheduling (hourly/daily/weekly/monthly)
-- Configurable threshold-based alerts with email support
-- Enterprise integrations: webhooks, ERP, inventory, external APIs
-- AI Features: demand recommendations, buying behavior, demand spikes, low-stock prediction, EOQ inventory optimization
-- Customizable dashboard widgets
-- API rate limiting
-- Secure file validation
-- SMTP email notifications
-
----
-
-## Installation
-
-### Prerequisites
-- Python 3.12
-- Node.js 18+
-- MySQL 8.0
-- Git
-
-### Step 1 — Clone the Repository
-```bash
-git clone https://github.com/vimalsajue007/Advance-AI-Demand-Forecasting.git
-cd Advance-AI-Demand-Forecasting
+```text
+Frontend (React + Tailwind)
+        ↓
+FastAPI Backend (REST APIs)
+        ↓
+Machine Learning Services
+        ↓
+MySQL Database
 ```
 
-### Step 2 — Backend Setup
+---
+
+# Tech Stack
+
+| Layer              | Technology      |
+| ------------------ | --------------- |
+| Frontend           | React 18 + Vite |
+| Backend            | FastAPI         |
+| Database           | MySQL 8.0       |
+| ORM                | SQLAlchemy      |
+| Authentication     | JWT + bcrypt    |
+| Machine Learning   | Scikit-learn    |
+| Data Processing    | Pandas + NumPy  |
+| Charts & Analytics | Recharts        |
+| Styling            | Tailwind CSS    |
+| API Client         | Axios           |
+| Scheduling         | APScheduler     |
+| Notifications      | SMTP Email      |
+| Deployment Ready   | Docker          |
+
+---
+
+# Core Features
+
+## Dataset Management
+
+* CSV dataset upload
+* Secure file validation
+* Data preview support
+* Dataset history management
+* Large dataset handling (10k+ rows)
+
+---
+
+## AI Forecasting Engine
+
+* Linear Regression
+* Random Forest
+* Gradient Boosting
+* Ridge Regression
+* Multi-model comparison
+* Accuracy evaluation metrics
+* Forecast retraining support
+
+---
+
+## Analytics Dashboard
+
+* Revenue analytics
+* Category-wise analysis
+* Regional insights
+* Inventory monitoring
+* Real-time statistics
+* Interactive charts
+
+---
+
+## Anomaly Detection
+
+* Sales spike detection
+* Sudden drop identification
+* Threshold-based monitoring
+* Real-time anomaly alerts
+
+---
+
+## Intelligent Automation
+
+* Daily, weekly, and monthly forecast scheduling
+* Automated forecasting jobs
+* Job execution logging
+* Forecast history tracking
+
+---
+
+## Inventory Optimization
+
+* EOQ (Economic Order Quantity)
+* Low stock prediction
+* Demand spike recommendations
+* Inventory balancing suggestions
+
+---
+
+## Alerts & Notifications
+
+* Email notifications
+* Forecast alerts
+* Threshold monitoring
+* Real-time alert center
+
+---
+
+## Enterprise Integrations
+
+* Webhook integrations
+* External ERP connectivity
+* Third-party API support
+* Custom integration support
+
+---
+
+# Project Structure
+
+```bash
+ForecastNova/
+│
+├── backend/
+│   ├── app/
+│   │   ├── api/
+│   │   ├── models/
+│   │   ├── schemas/
+│   │   ├── services/
+│   │   ├── workers/
+│   │   └── core/
+│   │
+│   ├── uploads/
+│   ├── exports/
+│   ├── tests/
+│   ├── main.py
+│   └── requirements.txt
+│
+├── frontend/
+│   ├── src/
+│   │   ├── pages/
+│   │   ├── components/
+│   │   ├── hooks/
+│   │   └── services/
+│   │
+│   ├── public/
+│   └── package.json
+│
+└── README.md
+```
+
+---
+
+# Installation Guide
+
+## Prerequisites
+
+Before running the project, install:
+
+* Python 3.12
+* Node.js 18+
+* MySQL 8.0
+* Git
+
+---
+
+# Backend Setup
+
 ```bash
 cd backend
+
 python -m venv venv
+```
 
-# Windows
+### Activate Virtual Environment
+
+#### Windows
+
+```bash
 venv\Scripts\activate
+```
 
+#### Install Dependencies
+
+```bash
 pip install -r requirements.txt
 ```
 
-### Step 3 — Frontend Setup
+---
+
+# Frontend Setup
+
 ```bash
 cd frontend
+
 npm install
 ```
 
 ---
 
+# Database Setup
 
-## Database Setup
+## Step 1 — Create Database
 
-### Step 1 — Create Database
 ```sql
 CREATE DATABASE demand_forecasting;
 ```
 
-### Step 2 — Run Migrations (in order)
-Open MySQL Workbench and run these files one by one:
-```
-backend/migrate_phase3.sql   -- Adds role, activity_logs, anomaly_detections, cache_entries
-backend/migrate_phase4.sql   -- Adds schedules, alerts, integrations, widgets, rate_limits
+---
+
+## Step 2 — Configure Environment Variables
+
+Create `.env` inside backend folder:
+
+```env
+DATABASE_URL=mysql+pymysql://root:password@localhost/demand_forecasting
+
+SECRET_KEY=forecastnova_secret
+ALGORITHM=HS256
+ACCESS_TOKEN_EXPIRE_MINUTES=60
 ```
 
 ---
 
-## Running the App
+## Step 3 — Run SQL Migrations
 
-### Backend
+Run these files in MySQL Workbench:
+
+```text
+backend/migrate_phase3.sql
+backend/migrate_phase4.sql
+```
+
+---
+
+# Running the Application
+
+## Start Backend
+
 ```bash
 cd backend
-venv\Scripts\activate        
-mkdir uploads                
+
+venv\Scripts\activate
+
+mkdir uploads
+
 uvicorn main:app --reload
 ```
-Backend runs at: **http://127.0.0.1:8000**
-Swagger docs: **http://127.0.0.1:8000/docs**
 
-### Frontend
+Backend URL:
+
+```text
+http://127.0.0.1:8000
+```
+
+Swagger Documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+---
+
+## Start Frontend
+
 ```bash
 cd frontend
+
 npm run dev
 ```
-Frontend runs at: **http://localhost:5173**
+
+Frontend URL:
+
+```text
+http://localhost:5173
+```
 
 ---
 
-## API Documentation
+# Authentication
 
-Full Swagger UI available at `http://127.0.0.1:8000/docs`
+The application uses JWT-based authentication.
 
-### Authentication
-All protected endpoints require Bearer token in the `Authorization` header.
+### Login Endpoint
 
-To get a token:
-1. `POST /api/auth/login` — returns `access_token`
-2. Click **Authorize** in Swagger → paste token in **BearerAuth**
+```http
+POST /api/auth/login
+```
 
-### API Groups
+After login:
 
-| Group | Base Path | Description |
-|---|---|---|
-| Authentication | `/api/auth/` | Register, login, profile |
-| Datasets | `/api/datasets/` | Upload, list, preview, delete |
-| Forecasts | `/api/forecasts/` | Create, compare, retrain |
-| Dashboard | `/api/dashboard/` | Stats, activity, realtime |
-| Reports | `/api/reports/` | Excel, PDF, AI insights |
-| Notifications | `/api/notifications/` | List, mark read, delete |
-| Admin | `/api/admin/` | Users, roles, system stats |
-| Analytics | `/api/analytics/` | Region, category, revenue, inventory |
-| Monitoring | `/api/monitoring/` | Logs, performance, history |
-| Anomaly | `/api/anomalies/` | Detect, list |
-| Schedules | `/api/schedules/` | Automated forecasting |
-| Alerts | `/api/alerts/` | Threshold alerts |
-| Integrations | `/api/integrations/` | Webhooks, ERP |
-| AI Features | `/api/ai/` | Recommendations, spikes, EOQ |
-| Widgets | `/api/widgets/` | Dashboard customization |
+1. Copy `access_token`
+2. Open Swagger UI
+3. Click `Authorize`
+4. Paste token:
+
+```text
+Bearer YOUR_TOKEN
+```
+
+---
+
+# API Modules
+
+| Module         | Endpoint             |
+| -------------- | -------------------- |
+| Authentication | `/api/auth`          |
+| Datasets       | `/api/datasets`      |
+| Forecasting    | `/api/forecasts`     |
+| Dashboard      | `/api/dashboard`     |
+| Reports        | `/api/reports`       |
+| Analytics      | `/api/analytics`     |
+| Notifications  | `/api/notifications` |
+| Monitoring     | `/api/monitoring`    |
+| Anomalies      | `/api/anomalies`     |
+| Alerts         | `/api/alerts`        |
+| Integrations   | `/api/integrations`  |
+| AI Features    | `/api/ai`            |
+| Widgets        | `/api/widgets`       |
+
+---
+
+# Machine Learning Features
+
+* Forecast accuracy analysis
+* RMSE / MAE evaluation
+* Multi-model comparison
+* Trend forecasting
+* Seasonal demand prediction
+* Historical sales learning
+
+---
+
+# Sample Use Cases
+
+* Retail demand forecasting
+* Inventory optimization
+* Sales trend prediction
+* Supply chain planning
+* Warehouse management
+* Seasonal demand analysis
+
+---
+
+# Security Features
+
+* JWT Authentication
+* Password hashing with bcrypt
+* Rate limiting
+* Secure uploads
+* Role-based access
+* Protected APIs
+
+---
+
+# Common Errors & Fixes
+
+| Error                     | Solution                         |
+| ------------------------- | -------------------------------- |
+| uploads directory missing | `mkdir backend/uploads`          |
+| CORS blocked              | Enable CORSMiddleware in FastAPI |
+| bcrypt version issue      | `pip install bcrypt==4.0.1`      |
+| email-validator missing   | `pip install email-validator`    |
+| Python 3.14 errors        | Use Python 3.12                  |
+| Access denied MySQL       | Update `.env` DATABASE_URL       |
+| Dataset not loading       | Verify backend is running        |
+| Forecast API failing      | Check dataset_id and columns     |
+
+---
+
+# Future Enhancements
+
+* Deep Learning Forecast Models
+* LSTM Forecasting
+* Cloud Deployment
+* Kubernetes Scaling
+* Live Streaming Analytics
+* AI Chat Assistant
+* Multi-tenant Architecture
 
 ---
 
 
-## Common Errors & Fixes
-
-| Error | Fix |
-|---|---|
-| `uploads directory does not exist` | `mkdir backend/uploads` |
-| `Access denied for user root@localhost` | Update `DATABASE_URL` in `.env`, encode `@` as `%40` |
-| `Unknown column users.role` | Run `migrate_phase3.sql` in MySQL Workbench |
-| `bcrypt error reading version` | `pip install bcrypt==4.0.1` |
-| `email-validator not installed` | `pip install email-validator` |
-| `pydantic-core PyO3 error` | Python 3.14 unsupported — use Python 3.12 |
-| `Module type not specified` | Add `"type": "module"` to `frontend/package.json` |
-| `Rate limit exceeded` | Wait 60 seconds or set `RATE_LIMIT_ENABLED=false` in `.env` |
-
----
-
-## License
-
-MIT License — © 2025 ForecastNova. Built for enterprise demand forecasting.
